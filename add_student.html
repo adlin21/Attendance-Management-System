@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Add Student</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+    <h2>Add Student</h2>
+
+    <div>
+        <a href="index.html">Home</a>
+        <a href="report.html">Reports</a>
+    </div>
+</nav>
+
+<div class="form-container">
+
+    <input type="text" id="studentName" placeholder="Student Name">
+
+    <a href="./index.html"><button onclick="addStudent()">Add Student</button></a>
+
+</div>
+
+<script>
+
+function addStudent(){
+
+    let name = document.getElementById("studentName").value.trim();
+
+    let students = JSON.parse(localStorage.getItem("students")) || [];
+
+    // Duplicate Check
+    let exists = students.some(student =>
+        student.name.toLowerCase() === name.toLowerCase()
+    );
+
+    if(exists){
+        alert("Student name already exists!");
+        return;
+    }
+
+    if(name === ""){
+        alert("Enter student name");
+        return;
+    }
+
+    let student = {
+        id: students.length + 1,
+        name: name,
+        status: "Present",
+        attendance: 100
+    };
+
+    students.push(student);
+
+    localStorage.setItem("students", JSON.stringify(students));
+
+    alert("Student Added Successfully");
+
+    document.getElementById("studentName").value = "";
+}
+
+</script>
+
+</body>
+</html>
